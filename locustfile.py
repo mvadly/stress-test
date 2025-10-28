@@ -1,12 +1,18 @@
 from xmlrpc.client import _datetime
 from locust import HttpUser, task, between
+from util.ip_generator import generate_random_ip
 
 class NoAuthenticatedUser(HttpUser):
     wait_time = between(1, 3)
 
     @task
     def access_homepage(self):
-        self.client.get("/")
+        ip = generate_random_ip()
+        headers = {
+            "X-Forwarded-For": ip,
+            "Client-IP": ip
+        }
+        self.client.get("/", headers=headers)
     
     @task
     def post_search_api(self):
