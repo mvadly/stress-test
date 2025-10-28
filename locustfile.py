@@ -1,7 +1,7 @@
 from xmlrpc.client import _datetime
 from locust import HttpUser, task, between
 
-class TargetUser(HttpUser):
+class NoAuthenticatedUser(HttpUser):
     wait_time = between(1, 3)
 
     @task
@@ -23,5 +23,6 @@ class TargetUser(HttpUser):
 
     @task
     def access_detail_page(self):
-        self.client.get("/sale/rumah-cempaka-mas-dast-(testing)-update_1992") 
+        self.client.get("/sale/rumah-cempaka-mas-dast-(testing)-update_1992")
+
 
